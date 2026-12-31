@@ -264,6 +264,7 @@ def test_ui_auth_requires_both_values():
 
 def test_launch_ui_enables_public_share_with_supported_arguments(monkeypatch):
     import gradio as gr
+
     import juno.ui as ui_module
 
     launch_kwargs = {}

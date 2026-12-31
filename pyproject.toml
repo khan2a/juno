@@ -41,7 +41,6 @@ otel = [
     "opentelemetry-exporter-otlp-proto-http>=1",
 ]
 mcp = [
-    "fastmcp>=1",
     "mcp>=1",
 ]
 search = [
@@ -70,7 +69,6 @@ exclude = ["/.venv", "/.pytest_cache", "/tests", "**/__pycache__", "**/*.pyc"]
 "__init__.py" = "juno/__init__.py"
 "__main__.py" = "juno/__main__.py"
 "agent.py" = "juno/agent.py"
-"base_tool.py" = "juno/base_tool.py"
 "cli.py" = "juno/cli.py"
 "config.py" = "juno/config.py"
 "context.py" = "juno/context.py"
@@ -85,7 +83,6 @@ exclude = ["/.venv", "/.pytest_cache", "/tests", "**/__pycache__", "**/*.pyc"]
 "sandbox.py" = "juno/sandbox.py"
 "specialization.py" = "juno/specialization.py"
 "skills.py" = "juno/skills.py"
-"utils.py" = "juno/utils.py"
 "ui.py" = "juno/ui.py"
 "memory" = "juno/memory"
 "tools" = "juno/tools"

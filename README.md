@@ -109,6 +109,8 @@ Use `uv run juno --help` to see all commands and options.
 - true backend token streaming (via LiteLLM stream responses),
 - live right-side panel for session metrics, traces, and logs.
 
+![Juno web interface showing chat and live session telemetry](docs/images/juno-ui.png)
+
 If both `JUNO_USERNAME` and `JUNO_PASSWORD` are set, the UI shows a login page
 before users can access Juno.
 

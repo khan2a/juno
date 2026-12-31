@@ -16,7 +16,9 @@
 Juno is a standalone, extensible AI assistant for terminal workflows and a
 ChatGPT-style web interface. It combines a ReAct agent loop with retrieval,
 memory, tools, planning, reflection, sandboxed code, skills, multi-agent
-workflows, state persistence, evaluation, and telemetry.
+workflows, state persistence, evaluation, and telemetry. Rubric-based
+evaluation helps Juno maintain consistent reasoning, improve response quality,
+and produce clearer, more reliable outputs.
 
 Repository: https://github.com/khan2a/juno
 

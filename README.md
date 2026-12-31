@@ -1,8 +1,18 @@
 # Juno
 
-Juno is a standalone personal AI assistant built from scratch. It combines a
-ReAct loop with retrieval, memory, tools, planning, reflection, sandboxed code,
-skills, multi-agent workflows, state persistence, evaluation, and telemetry.
+Juno is a standalone, extensible AI assistant for terminal workflows and a
+ChatGPT-style web interface. It combines a ReAct agent loop with retrieval,
+memory, tools, planning, reflection, sandboxed code, skills, multi-agent
+workflows, state persistence, evaluation, and telemetry.
+
+Repository: https://github.com/khan2a/juno
+
+## Requirements
+
+- Python 3.11 or newer
+- [uv](https://docs.astral.sh/uv/)
+- An API key for the selected model provider
+- The `ui` extra for the web interface
 
 ## Capabilities
 
@@ -31,40 +41,35 @@ skills, multi-agent workflows, state persistence, evaluation, and telemetry.
 
 ## Install
 
-Run directly from the `juno` directory:
+Install Juno and its UI dependencies:
 
 ```bash
-cd juno
-uv sync
-uv run juno --help
+uv sync --extra ui --extra test
 ```
 
-Or install it:
+Optional integrations can be added as needed:
 
 ```bash
-uv pip install .
-```
-
-Optional integrations:
-
-```bash
-uv sync --extra mcp --extra search --extra sandbox --extra otel
-uv sync --extra ui
+uv sync --extra ui --extra mcp --extra search --extra sandbox --extra otel
 ```
 
 ## Configure
 
-Copy `.env.example` and export a model key:
+Copy `.env.example` to `.env`, then add at least one provider key:
 
 ```bash
-export OPENAI_API_KEY=...
-export JUNO_MODEL=gpt-4o-mini
+cp .env.example .env
 ```
 
-Supported generic settings include:
+The example supports OpenAI and Anthropic models. You can also export variables
+directly in your shell.
 
-- `JUNO_API_BASE`
-- `JUNO_API_KEY`
+Core settings:
+
+- `OPENAI_API_KEY`
+- `ANTHROPIC_API_KEY`
+- `JUNO_MODEL` (default: `gpt-4o-mini`)
+- `JUNO_API_BASE` and `JUNO_API_KEY` for an OpenAI-compatible provider
 - `TAVILY_API_KEY` to enable automatic web search
 - `JUNO_DATA_DIR`
 - `JUNO_TRACE_PATH`
@@ -80,6 +85,9 @@ Supported generic settings include:
 
 Set `JUNO_SANDBOX=local` only for trusted local development.
 
+Never commit `.env` or API keys. `.env` and runtime output directories are
+excluded by `.gitignore`.
+
 ## CLI
 
 ```bash
@@ -88,6 +96,8 @@ uv run juno run --session project-chat "Continue the previous task"
 uv run juno chat
 uv run juno ui --host 127.0.0.1 --port 7860
 ```
+
+Use `uv run juno --help` to see all commands and options.
 
 ### Web UI
 
@@ -101,6 +111,11 @@ uv run juno ui --host 127.0.0.1 --port 7860
 
 If both `JUNO_USERNAME` and `JUNO_PASSWORD` are set, the UI shows a login page
 before users can access Juno.
+
+The UI is also configured to create a temporary public Gradio link at startup.
+The public URL is printed in the terminal and should be treated as sensitive:
+set both `JUNO_USERNAME` and `JUNO_PASSWORD` before exposing Juno to anyone
+outside your trusted local network.
 
 ## Python
 

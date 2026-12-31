@@ -1,1 +1,26 @@
+# Local environment and credentials
 .env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Runtime and generated data
+.juno/
+.gradio/
+*.trace.jsonl
+*-traces.jsonl
+
+# Editors and operating systems
+.DS_Store
+.vscode/
+.idea/

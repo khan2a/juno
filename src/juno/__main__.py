@@ -8,9 +8,9 @@ from pathlib import Path
 if __package__:
     from .cli import main
 else:
-    repository_root = Path(__file__).resolve().parent.parent
-    if str(repository_root) not in sys.path:
-        sys.path.insert(0, str(repository_root))
+    source_root = Path(__file__).resolve().parent.parent
+    if str(source_root) not in sys.path:
+        sys.path.insert(0, str(source_root))
     from juno.cli import main
 
 if __name__ == "__main__":

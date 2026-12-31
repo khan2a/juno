@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from typing import Self
 
-from juno.tools.base import BaseTool, FunctionTool
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+
+from juno.tools.base import BaseTool, FunctionTool
 
 
 def _extract_text_content(result) -> str:

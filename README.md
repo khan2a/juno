@@ -156,18 +156,18 @@ agents, and a replacement model client can be supplied to `create_juno`.
 
 ## Project layout
 
-- `agent.py`: ReAct runtime and execution lifecycle
-- `runtime.py`: complete capability composition
-- `llm.py`: provider-independent LiteLLM client
-- `rag.py`: retrieval and citations
-- `memory/`: sessions, long-term memory, and context optimization
-- `planning.py`: plans and reflection
-- `sandbox.py`: E2B and explicitly trusted local execution
-- `skills.py`: skill discovery and progressive loading
-- `orchestration.py`: multi-agent workflows
-- `tools/`: tool abstractions, registry, MCP, and web search
-- `observability.py`: metrics, traces, events, and logs
-- `evaluation.py`: rubric cards and evaluation runners
+- `src/juno/agent.py`: ReAct runtime and execution lifecycle
+- `src/juno/runtime.py`: complete capability composition
+- `src/juno/llm.py`: provider-independent LiteLLM client
+- `src/juno/rag.py`: retrieval and citations
+- `src/juno/memory/`: sessions, long-term memory, and context optimization
+- `src/juno/planning.py`: plans and reflection
+- `src/juno/sandbox.py`: E2B and explicitly trusted local execution
+- `src/juno/skills.py`: skill discovery and progressive loading
+- `src/juno/orchestration.py`: multi-agent workflows
+- `src/juno/tools/`: tool abstractions, registry, MCP, and web search
+- `src/juno/observability.py`: metrics, traces, events, and logs
+- `src/juno/evaluation.py`: rubric cards and evaluation runners
 
 ## Test
 

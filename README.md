@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="docs/images/juno-banner.png" alt="Juno - Personal AI workspace" width="100%">
+</div>
+
 # Juno
 
 Juno is a standalone, extensible AI assistant for terminal workflows and a

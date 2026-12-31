@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "A standalone personal AI agent with ReAct, RAG, memory, tools, planning, sandboxing, skills, orchestration, and observability"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
 authors = [
     { name = "Atique Khan", email = "khan2a@users.noreply.github.com" },
 ]

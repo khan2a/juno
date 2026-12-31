@@ -14,11 +14,12 @@
 # Juno
 
 Juno is a standalone, extensible AI assistant for terminal workflows and a
-ChatGPT-style web interface. It combines a ReAct agent loop with retrieval,
-memory, tools, planning, reflection, sandboxed code, skills, multi-agent
-workflows, state persistence, evaluation, and telemetry. Rubric-based
-evaluation helps Juno maintain consistent reasoning, improve response quality,
-and produce clearer, more reliable outputs.
+ChatGPT-style web interface. It supports both cloud model providers and local
+inference endpoints such as Ollama and OpenAI-compatible servers. Juno combines
+a ReAct agent loop with retrieval, memory, tools, planning, reflection,
+sandboxed code, skills, multi-agent workflows, state persistence, evaluation,
+and telemetry. Rubric-based evaluation helps Juno maintain consistent reasoning,
+improve response quality, and produce clearer, more reliable outputs.
 
 Repository: https://github.com/khan2a/juno
 
@@ -31,6 +32,8 @@ Repository: https://github.com/khan2a/juno
 
 ## Capabilities
 
+- **Local inference:** run Ollama models or OpenAI-compatible local endpoints
+  without sending prompts to a cloud provider.
 - **ReAct:** explicit think, tool action, and observation events.
 - **Specialization:** auto-focuses behavior for personal assistance, code
   suggestion, and GAIA-style benchmark tasks.
@@ -84,7 +87,7 @@ Core settings:
 - `OPENAI_API_KEY`
 - `ANTHROPIC_API_KEY`
 - `JUNO_MODEL` (default: `gpt-4o-mini`)
-- `JUNO_API_BASE` and `JUNO_API_KEY` for an OpenAI-compatible provider
+- `JUNO_API_BASE` and `JUNO_API_KEY` for a cloud or local OpenAI-compatible provider
 - `TAVILY_API_KEY` to enable automatic web search
 - `JUNO_DATA_DIR`
 - `JUNO_TRACE_PATH`

@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![CI](https://github.com/khan2a/juno/actions/workflows/ci.yml/badge.svg)](https://github.com/khan2a/juno/actions/workflows/ci.yml)
+[![CI](https://github.com/khan2a/juno/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/khan2a/juno/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/khan2a/juno)](https://github.com/khan2a/juno/issues)
@@ -214,3 +214,5 @@ Run every hook manually at any time:
 ```bash
 uv run pre-commit run --all-files
 ```
+
+Made with love using Python and Gradio 🐍❤️✨

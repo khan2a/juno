@@ -103,6 +103,22 @@ Set `JUNO_SANDBOX=local` only for trusted local development.
 Never commit `.env` or API keys. `.env` and runtime output directories are
 excluded by `.gitignore`.
 
+### Local inference with Ollama
+
+Run [Ollama](https://ollama.com/) locally, pull a model, and configure Juno:
+
+```bash
+ollama pull qwen3:4b
+export JUNO_MODEL=ollama/qwen3:4b
+export JUNO_API_BASE=http://127.0.0.1:11434
+uv run juno chat
+```
+
+Ollama's LiteLLM provider is selected automatically. The `ollama:` and
+`ollama_chat/` model prefixes are also supported. Juno can use any
+OpenAI-compatible local endpoint by setting `JUNO_API_BASE` and
+`JUNO_API_KEY` when the endpoint requires authentication.
+
 ## CLI
 
 ```bash

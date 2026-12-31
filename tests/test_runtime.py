@@ -83,6 +83,46 @@ def test_runtime_registers_web_search_when_tavily_is_configured(tmp_path):
         runtime.close()
 
 
+def test_runtime_configures_ollama_local_inference(tmp_path):
+    settings = JunoSettings(
+        model="ollama/qwen3:4b",
+        api_base="http://127.0.0.1:11434",
+        data_dir=str(tmp_path),
+    )
+
+    runtime = create_juno(settings)
+    try:
+        assert runtime.agent.model.model == "ollama_chat/qwen3:4b"
+        assert runtime.agent.model.config == {"api_base": "http://127.0.0.1:11434"}
+        assert settings.has_model_key()
+        assert settings.litellm_model() == "ollama_chat/qwen3:4b"
+        assert (
+            JunoSettings(model="ollama/qwen3:4b").litellm_api_base()
+            == "http://127.0.0.1:11434"
+        )
+    finally:
+        runtime.close()
+
+
+def test_runtime_configures_openai_compatible_api_key(tmp_path):
+    settings = JunoSettings(
+        model="openai/local-model",
+        api_base="http://127.0.0.1:8080/v1",
+        api_key="local-token",
+        data_dir=str(tmp_path),
+    )
+
+    runtime = create_juno(settings)
+    try:
+        assert runtime.agent.model.model == "openai/local-model"
+        assert runtime.agent.model.config == {
+            "api_base": "http://127.0.0.1:8080/v1",
+            "api_key": "local-token",
+        }
+    finally:
+        runtime.close()
+
+
 def test_chat_reuses_one_runtime_and_session(monkeypatch, capsys):
     calls = []
 

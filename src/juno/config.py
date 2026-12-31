@@ -33,6 +33,27 @@ class JunoSettings:
     ui_username: str | None = None
     ui_password: str | None = None
 
+    def litellm_model(self) -> str:
+        """Normalize common local model names to LiteLLM provider IDs."""
+        model = self.model.strip()
+        if model.startswith("ollama/"):
+            return "ollama_chat/" + model.split("/", 1)[1]
+        if model.startswith("ollama:"):
+            return "ollama_chat/" + model.split(":", 1)[1]
+        return model
+
+    def litellm_api_base(self) -> str | None:
+        """Resolve an explicit or provider-default local API endpoint."""
+        if self.api_base:
+            return self.api_base
+        if (
+            self.model.strip()
+            .lower()
+            .startswith(("ollama/", "ollama:", "ollama_chat/"))
+        ):
+            return "http://127.0.0.1:11434"
+        return None
+
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> JunoSettings:
         if environ is None:

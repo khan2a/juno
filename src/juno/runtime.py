@@ -276,11 +276,20 @@ def create_juno(
             cache_ttl_seconds=60,
         ),
     }
+    llm_config: dict[str, str] = {}
+    api_base = settings.litellm_api_base()
+    if api_base:
+        llm_config["api_base"] = api_base
+    if settings.api_key and not settings.model.lower().startswith(
+        ("ollama/", "ollama:", "ollama_chat/")
+    ):
+        llm_config["api_key"] = settings.api_key
+
     agent = Agent(
         model=model
         or LlmClient(
-            settings.model,
-            **({"api_base": settings.api_base} if settings.api_base else {}),
+            settings.litellm_model(),
+            **llm_config,
         ),
         tools=runtime_tools,
         instructions=(

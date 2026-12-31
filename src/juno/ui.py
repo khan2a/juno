@@ -629,11 +629,14 @@ def launch_ui(
                     "No file selected.", elem_id="selected-files"
                 )
                 with gr.Row(visible=False, elem_id="settings-panel") as picker_row:
+                    model_choices = tuple(
+                        dict.fromkeys((*_SUPPORTED_MODELS, settings.model))
+                    )
                     model = gr.Dropdown(
-                        choices=list(_SUPPORTED_MODELS),
+                        choices=list(model_choices),
                         value=settings.model
-                        if settings.model in _SUPPORTED_MODELS
-                        else _SUPPORTED_MODELS[0],
+                        if settings.model in model_choices
+                        else model_choices[0],
                         label="Model",
                     )
                     sandbox = gr.Dropdown(

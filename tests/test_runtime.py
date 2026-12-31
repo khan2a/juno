@@ -226,7 +226,9 @@ def test_delegate_tool_schema_hides_internal_sub_agent(tmp_path):
     )
     try:
         delegate = next(
-            tool for tool in runtime.agent.tools if tool.name == f"delegate_{sub_agent.name}"
+            tool
+            for tool in runtime.agent.tools
+            if tool.name == f"delegate_{sub_agent.name}"
         )
         properties = delegate.tool_definition["function"]["parameters"]["properties"]
         assert "_sub_agent" not in properties

@@ -2,7 +2,6 @@ import json
 import threading
 
 import pytest
-
 from juno.config import JunoSettings
 from juno.evaluation import (
     EvaluationRunner,

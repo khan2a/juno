@@ -7,7 +7,7 @@ import os
 import sqlite3
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 
 
 class LongTermMemory:
@@ -47,7 +47,7 @@ class LongTermMemory:
     def close(self) -> None:
         self._connection.close()
 
-    def __enter__(self) -> LongTermMemory:
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *_args: object) -> None:

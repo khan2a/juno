@@ -72,7 +72,7 @@ async def _chat(settings: JunoSettings) -> int:
             try:
                 result = await juno.run(prompt, session_id=session_id)
                 print(str(result.output) if result.output is not None else "")
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 print(f"Error: {exc}", file=sys.stderr)
     finally:
         await juno.aclose()
@@ -109,7 +109,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         try:
             launch_ui(settings, host=args.host, port=args.port)
             return 0
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             print(f"Error: {exc}", file=sys.stderr)
             return 1
 
@@ -119,7 +119,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         print(run_prompt(args.prompt, settings=settings, session_id=args.session))
         return 0
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 

@@ -127,7 +127,7 @@ def _parse_judge_score(judged: Any) -> int:
                 raise ValueError("LLM judge must return a score field")
             score = int(parsed["score"])
     else:
-        raise ValueError("Unsupported LLM judge response type")
+        raise TypeError("Unsupported LLM judge response type")
     if score < 1 or score > 5:
         raise ValueError("LLM judge score must be between 1 and 5")
     return score
@@ -150,7 +150,7 @@ def evaluate_rubric(
                 f"Score this criterion 1-5.\nCriterion: {criterion.name}\n"
                 f"Description: {criterion.description}\nReference: {reference}\n"
                 f"Output: {output}\n"
-                "Return strict JSON: {\"score\": <integer 1-5>}."
+                'Return strict JSON: {"score": <integer 1-5>}.'
             )
             judged = _call_maybe_async(llm_judge, prompt)
             score = _parse_judge_score(judged)

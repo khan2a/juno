@@ -119,9 +119,7 @@ class ContextOptimizer:
         if first_user_group is not None and first_user_group not in retained_groups:
             retained_groups.insert(0, first_user_group)
 
-        retained_ids = {
-            id(event) for group in retained_groups for event in group
-        }
+        retained_ids = {id(event) for group in retained_groups for event in group}
         kept = [event for event in events if id(event) in retained_ids]
         removed = [event for event in events if id(event) not in retained_ids]
         if summarize is not None and removed:

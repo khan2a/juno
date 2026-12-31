@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
+from typing import Self
 
 from juno.tools.base import BaseTool, FunctionTool
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
 
 
 def _extract_text_content(result) -> str:
@@ -75,7 +76,7 @@ class MCPToolManager:
         self._session: ClientSession | None = None
         self.tools: list[BaseTool] = []
 
-    async def __aenter__(self) -> MCPToolManager:
+    async def __aenter__(self) -> Self:
         self._stdio_context = stdio_client(StdioServerParameters(**self.connection))
         read, write = await self._stdio_context.__aenter__()
         self._session_context = ClientSession(read, write)

@@ -296,7 +296,9 @@ class LlmClient:
         text = ""
         for item in response.content:
             if isinstance(item, Message):
-                text = item.content if isinstance(item.content, str) else str(item.content)
+                text = (
+                    item.content if isinstance(item.content, str) else str(item.content)
+                )
                 break
 
         if response_format is None:

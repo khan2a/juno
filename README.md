@@ -176,3 +176,24 @@ uv run pytest tests -q
 uv run ruff check .
 uv run ruff format --check .
 ```
+
+## Pre-commit hooks
+
+Install the development dependencies and hooks:
+
+```bash
+uv sync --extra dev
+uv run pre-commit install
+```
+
+The hooks run automatically before each commit:
+
+- Ruff fixes and checks Python lint errors.
+- Ruff verifies Python formatting.
+- TruffleHog scans committed changes for verified secrets.
+
+Run every hook manually at any time:
+
+```bash
+uv run pre-commit run --all-files
+```

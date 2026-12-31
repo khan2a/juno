@@ -86,7 +86,9 @@ class ToolRegistry:
             )
         for invalidated in policy.invalidates:
             prefix = f"{invalidated}:"
-            for cache_key in [cached for cached in self._cache if cached.startswith(prefix)]:
+            for cache_key in [
+                cached for cached in self._cache if cached.startswith(prefix)
+            ]:
                 self._cache.pop(cache_key, None)
         return result
 

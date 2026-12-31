@@ -456,10 +456,7 @@ class Agent:
             return Message(role="user", content=user_input)
         content: list[dict[str, Any]] = [
             {"type": "text", "text": user_input},
-            *[
-                {"type": "image_url", "image_url": {"url": url}}
-                for url in image_urls
-            ],
+            *[{"type": "image_url", "image_url": {"url": url}} for url in image_urls],
         ]
         return Message(role="user", content=content)
 

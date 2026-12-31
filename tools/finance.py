@@ -16,9 +16,8 @@ class PricePoint:
 
 
 def _quickchart_url(config: dict, width: int, height: int) -> str:
-    return (
-        f"https://quickchart.io/chart?width={width}&height={height}&c="
-        + quote(json.dumps(config, separators=(",", ":")))
+    return f"https://quickchart.io/chart?width={width}&height={height}&c=" + quote(
+        json.dumps(config, separators=(",", ":"))
     )
 
 
@@ -30,8 +29,7 @@ def _normalize_symbol(symbol: str) -> str:
     normalized = symbol.strip().upper()
     if ":" in normalized:
         normalized = normalized.split(":", 1)[1]
-    if normalized.endswith(".US"):
-        normalized = normalized[:-3]
+    normalized = normalized.removesuffix(".US")
     return normalized
 
 
@@ -41,7 +39,7 @@ def _download_yahoo_chart_json(symbol: str) -> dict:
         f"{symbol}?range=3mo&interval=1d"
     )
     request = Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urlopen(request, timeout=20) as response:  # noqa: S310 - fixed trusted host
+    with urlopen(request, timeout=20) as response:
         return json.loads(response.read().decode("utf-8", errors="replace"))
 
 
@@ -113,7 +111,10 @@ def _chart_markdown(
         "type": chart_type,
         "data": {"labels": labels, "datasets": datasets},
         "options": {
-            "plugins": {"legend": {"display": True}, "title": {"display": True, "text": title}},
+            "plugins": {
+                "legend": {"display": True},
+                "title": {"display": True, "text": title},
+            },
             "scales": {"x": {"ticks": {"maxTicksLimit": 10}}},
         },
     }
@@ -132,24 +133,24 @@ def _shape_markdown(
 ) -> tuple[str, str]:
     safe_title = title or shape
     if shape == "circle":
-        content = f'<circle cx="{width//2}" cy="{height//2}" r="{min(width, height)//3}" fill="{color}" />'
+        content = f'<circle cx="{width // 2}" cy="{height // 2}" r="{min(width, height) // 3}" fill="{color}" />'
     elif shape == "triangle":
         content = (
-            f'<polygon points="{width//2},40 40,{height-40} {width-40},{height-40}" '
+            f'<polygon points="{width // 2},40 40,{height - 40} {width - 40},{height - 40}" '
             f'fill="{color}" />'
         )
     elif shape == "diamond":
         content = (
-            f'<polygon points="{width//2},35 {width-35},{height//2} {width//2},{height-35} 35,{height//2}" '
+            f'<polygon points="{width // 2},35 {width - 35},{height // 2} {width // 2},{height - 35} 35,{height // 2}" '
             f'fill="{color}" />'
         )
     else:
-        content = f'<rect x="40" y="40" width="{width-80}" height="{height-80}" rx="16" fill="{color}" />'
+        content = f'<rect x="40" y="40" width="{width - 80}" height="{height - 80}" rx="16" fill="{color}" />'
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
         '<rect width="100%" height="100%" fill="#0b1020"/>'
         f"{content}"
-        f'<text x="{width//2}" y="{height-18}" fill="#f8fafc" text-anchor="middle" '
+        f'<text x="{width // 2}" y="{height - 18}" fill="#f8fafc" text-anchor="middle" '
         f'font-size="20" font-family="Arial">{safe_title}</text>'
         "</svg>"
     )
@@ -166,13 +167,13 @@ def _wireframe_markdown(
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}">'
         '<rect width="100%" height="100%" fill="#0b1020"/>'
-        f'<rect x="20" y="20" width="{width-40}" height="60" rx="8" fill="#1e293b" stroke="#64748b"/>'
-        f'<rect x="20" y="95" width="{int(width*0.28)}" height="{height-145}" rx="8" fill="#111827" stroke="#64748b"/>'
-        f'<rect x="{int(width*0.32)}" y="95" width="{int(width*0.66)-20}" height="{height-145}" rx="8" fill="#111827" stroke="#64748b"/>'
-        f'<text x="{width//2}" y="58" fill="#e2e8f0" text-anchor="middle" font-size="18" font-family="Arial">Header</text>'
-        f'<text x="{int(width*0.16)}" y="{height//2}" fill="#cbd5e1" text-anchor="middle" font-size="16" font-family="Arial">Sidebar</text>'
-        f'<text x="{int(width*0.65)}" y="{height//2}" fill="#cbd5e1" text-anchor="middle" font-size="16" font-family="Arial">Main View</text>'
-        f'<text x="{width//2}" y="{height-12}" fill="#f8fafc" text-anchor="middle" font-size="18" font-family="Arial">{title or "Wireframe"}</text>'
+        f'<rect x="20" y="20" width="{width - 40}" height="60" rx="8" fill="#1e293b" stroke="#64748b"/>'
+        f'<rect x="20" y="95" width="{int(width * 0.28)}" height="{height - 145}" rx="8" fill="#111827" stroke="#64748b"/>'
+        f'<rect x="{int(width * 0.32)}" y="95" width="{int(width * 0.66) - 20}" height="{height - 145}" rx="8" fill="#111827" stroke="#64748b"/>'
+        f'<text x="{width // 2}" y="58" fill="#e2e8f0" text-anchor="middle" font-size="18" font-family="Arial">Header</text>'
+        f'<text x="{int(width * 0.16)}" y="{height // 2}" fill="#cbd5e1" text-anchor="middle" font-size="16" font-family="Arial">Sidebar</text>'
+        f'<text x="{int(width * 0.65)}" y="{height // 2}" fill="#cbd5e1" text-anchor="middle" font-size="16" font-family="Arial">Main View</text>'
+        f'<text x="{width // 2}" y="{height - 12}" fill="#f8fafc" text-anchor="middle" font-size="18" font-family="Arial">{title or "Wireframe"}</text>'
         "</svg>"
     )
     image_url = _svg_data_url(svg)
@@ -259,4 +260,3 @@ def draw_stock_chart(symbol: str, days: int = 14) -> dict:
         "markdown": markdown,
         "generated_at": visual["generated_at"],
     }
-

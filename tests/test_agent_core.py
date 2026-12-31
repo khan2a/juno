@@ -252,7 +252,9 @@ def test_run_stream_uses_backend_streaming_path():
             if on_text_delta is not None:
                 for chunk in chunks:
                     on_text_delta(chunk)
-            return LlmResponse(content=[Message(role="assistant", content="hello world")])
+            return LlmResponse(
+                content=[Message(role="assistant", content="hello world")]
+            )
 
     streamed = []
     model = StreamingModel()
@@ -272,9 +274,7 @@ def test_user_message_embeds_image_content():
     class Model:
         async def generate(self, request):
             messages = build_messages(request)
-            user_message = next(
-                item for item in messages if item["role"] == "user"
-            )
+            user_message = next(item for item in messages if item["role"] == "user")
             assert user_message["content"] == [
                 {"type": "text", "text": "explain this"},
                 {

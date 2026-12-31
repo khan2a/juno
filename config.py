@@ -67,7 +67,7 @@ class JunoSettings:
         model = self.model.lower()
         if model.startswith(("ollama/", "local/", "hosted_vllm/")):
             return True
-        if model.startswith("anthropic/") or model.startswith("claude"):
+        if model.startswith(("anthropic/", "claude")):
             return bool(self.anthropic_api_key)
         if model.startswith("azure/"):
             return bool(self.api_key)

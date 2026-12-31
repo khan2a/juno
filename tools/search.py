@@ -1,8 +1,7 @@
 import os
 
-from tavily import TavilyClient
-
 from juno.tools.base import FunctionTool
+from tavily import TavilyClient
 
 
 def search_web(

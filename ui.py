@@ -196,9 +196,7 @@ def _read_attachment(path: str) -> str:
     mime, _encoding = mimetypes.guess_type(str(file_path))
     if mime and not mime.startswith("text/"):
         size = file_path.stat().st_size
-        return (
-            f"[binary attachment: {file_path.name}, mime={mime}, size_bytes={size}]"
-        )
+        return f"[binary attachment: {file_path.name}, mime={mime}, size_bytes={size}]"
     try:
         content = file_path.read_text(encoding="utf-8")
     except UnicodeDecodeError:
@@ -327,7 +325,10 @@ def _trace_and_log_blocks(records: list[dict[str, Any]]) -> tuple[str, str]:
         for record in records
         if record.get("kind") == "log"
     ]
-    return ("\n".join(trace_lines) or "No traces yet.", "\n".join(log_lines) or "No logs yet.")
+    return (
+        "\n".join(trace_lines) or "No traces yet.",
+        "\n".join(log_lines) or "No logs yet.",
+    )
 
 
 def _ui_auth(settings: JunoSettings) -> tuple[str, str] | None:
@@ -385,11 +386,7 @@ class _UiRuntime:
         return self._runtime
 
     def _ensure_selection(self, model: str, sandbox: str) -> Juno:
-        if (
-            self._runtime is None
-            or self._model != model
-            or self._sandbox != sandbox
-        ):
+        if self._runtime is None or self._model != model or self._sandbox != sandbox:
             if self._active_runs > 0 and self._runtime is not None:
                 self._pending_selection = (model, sandbox)
                 return self._runtime
@@ -399,7 +396,9 @@ class _UiRuntime:
 
     def metrics(self) -> dict[str, int | float]:
         with self._lock:
-            current = None if self._runtime is None else self._runtime.telemetry.snapshot()
+            current = (
+                None if self._runtime is None else self._runtime.telemetry.snapshot()
+            )
         return {
             "requests": self._archived_metrics["requests"]
             + (0 if current is None else current.requests),
@@ -485,7 +484,13 @@ def launch_ui(
     ):
         history = list(history or [])
         if not message.strip() and not attachments:
-            yield history, "", None, "No file selected.", *_refresh_panel(model, sandbox)
+            yield (
+                history,
+                "",
+                None,
+                "No file selected.",
+                *_refresh_panel(model, sandbox),
+            )
             return
 
         files = _attachment_paths(attachments)
@@ -534,7 +539,16 @@ def launch_ui(
                 streamed_text += item
                 history[-1]["content"] = streamed_text
                 status, metrics, traces, logs = _refresh_panel(model, sandbox)
-                yield history, "", None, "No file selected.", status, metrics, traces, logs
+                yield (
+                    history,
+                    "",
+                    None,
+                    "No file selected.",
+                    status,
+                    metrics,
+                    traces,
+                    logs,
+                )
 
         worker.join()
         if error_holder:
@@ -611,7 +625,9 @@ def launch_ui(
                         variant="primary",
                         elem_id="send-button",
                     )
-                selected_files = gr.Markdown("No file selected.", elem_id="selected-files")
+                selected_files = gr.Markdown(
+                    "No file selected.", elem_id="selected-files"
+                )
                 with gr.Row(visible=False, elem_id="settings-panel") as picker_row:
                     model = gr.Dropdown(
                         choices=list(_SUPPORTED_MODELS),

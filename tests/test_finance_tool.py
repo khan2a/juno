@@ -1,4 +1,4 @@
-import juno.tools.finance as finance
+from juno.tools import finance
 
 
 def test_draw_stock_chart_builds_markdown(monkeypatch):
@@ -92,4 +92,3 @@ def test_generate_visual_view_outputs_wireframe():
     assert visual["kind"] == "view"
     assert visual["image_url"].startswith("data:image/svg+xml")
     assert "Dashboard view" in visual["markdown"]
-

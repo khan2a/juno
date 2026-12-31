@@ -7,7 +7,7 @@ import os
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 
 from juno.agent import Agent
 from juno.config import JunoSettings
@@ -79,7 +79,7 @@ class Juno:
             await close()
         self.close()
 
-    def __enter__(self) -> Juno:
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *_args: object) -> None:
@@ -228,6 +228,7 @@ def create_juno(
         runtime_tools.append(FunctionTool(execute_python))
 
     for sub_agent in sub_agents or []:
+
         def _make_delegate(delegate_target: Agent):
             async def delegate(task: str) -> Any:
                 result = await delegate_target.run(task)

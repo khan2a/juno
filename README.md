@@ -188,9 +188,13 @@ uv run pre-commit install
 
 The hooks run automatically before each commit:
 
+- Standard repository checks catch merge conflicts, invalid JSON/TOML/YAML, private keys, large files, whitespace errors, and debug statements.
 - Ruff fixes and checks Python lint errors.
 - Ruff verifies Python formatting.
+- Bandit scans the source package for common Python security issues.
+- Codespell checks source and documentation spelling.
 - TruffleHog scans committed changes for verified secrets.
+- pytest runs the complete test suite.
 
 Run every hook manually at any time:
 

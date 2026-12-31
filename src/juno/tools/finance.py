@@ -39,7 +39,7 @@ def _download_yahoo_chart_json(symbol: str) -> dict:
         f"{symbol}?range=3mo&interval=1d"
     )
     request = Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urlopen(request, timeout=20) as response:
+    with urlopen(request, timeout=20) as response:  # nosec B310 - fixed HTTPS URL
         return json.loads(response.read().decode("utf-8", errors="replace"))
 
 

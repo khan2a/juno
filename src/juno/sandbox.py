@@ -7,7 +7,7 @@ trusted development only and is not a security boundary.
 from __future__ import annotations
 
 import os
-import subprocess
+import subprocess  # nosec B404 - explicitly trusted local subprocess sandbox
 import sys
 from collections.abc import Iterator, Mapping
 from dataclasses import asdict, dataclass
@@ -175,7 +175,7 @@ class LocalSubprocessSandbox:
             raise TypeError("code must be a string")
         effective_timeout = self.timeout if timeout is None else timeout
         try:
-            completed = subprocess.run(
+            completed = subprocess.run(  # nosec B603 - fixed interpreter and arguments
                 [sys.executable, "-I", "-c", code],
                 capture_output=True,
                 text=True,

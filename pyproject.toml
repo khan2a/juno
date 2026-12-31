@@ -32,6 +32,8 @@ test = [
     "pytest>=8",
 ]
 dev = [
+    "bandit>=1.9",
+    "codespell>=2.4",
     "pre-commit>=4",
     "ruff>=0.17",
 ]

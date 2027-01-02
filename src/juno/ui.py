@@ -723,6 +723,21 @@ def launch_ui(
             debug=True,
             max_threads=5,
             share=True,
+            prevent_thread_lock=True,
         )
+        local_url = getattr(app, "local_url", None)
+        share_url = getattr(app, "share_url", None)
+        if local_url:
+            print(f"Juno UI local URL: {local_url}", flush=True)
+        if share_url:
+            print(f"Juno UI public URL: {share_url}", flush=True)
+        else:
+            print("Juno UI public URL: unavailable", flush=True)
+        if local_url:
+            try:
+                while True:
+                    time.sleep(1)
+            except KeyboardInterrupt:
+                pass
     finally:
         runner.close()

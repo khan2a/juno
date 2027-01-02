@@ -111,10 +111,36 @@ excluded by `.gitignore`.
 Run [Ollama](https://ollama.com/) locally, pull a model, and configure Juno:
 
 ```bash
-ollama pull qwen3:4b
-export JUNO_MODEL=ollama/qwen3:4b
+if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+  sudo systemctl stop ollama 2>/dev/null || true
+
+  OLLAMA_HOST=127.0.0.1:11434 \
+  OLLAMA_DEBUG=1 \
+  OLLAMA_FLASH_ATTENTION=1 \
+  OLLAMA_KV_CACHE_TYPE=q8_0 \
+  OLLAMA_CONTEXT_LENGTH=4096 \
+  ollama serve > ollama-server.log 2>&1 &
+  SERVER_PID=$!
+
+  until curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; do
+    if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+      cat ollama-server.log
+      exit 1
+    fi
+    sleep 0.5
+  done
+fi
+
+ollama pull gemma4:e2b
+
+export JUNO_MODEL=ollama/gemma4:e2b
 export JUNO_API_BASE=http://127.0.0.1:11434
 uv run juno chat
+
+if [ -n "${SERVER_PID:-}" ]; then
+  kill "$SERVER_PID"
+  wait "$SERVER_PID" 2>/dev/null || true
+fi
 ```
 
 Ollama's LiteLLM provider is selected automatically. The `ollama:` and
@@ -130,6 +156,35 @@ uv run juno run --session project-chat "Continue the previous task"
 uv run juno chat
 uv run juno ui --host 127.0.0.1 --port 7860
 ```
+
+To run the UI with Juno logs and telemetry captured, use:
+
+```bash
+mkdir -p .juno
+
+export JUNO_LOG_LEVEL=INFO
+export JUNO_TRACE_PATH=.juno/juno-traces.jsonl
+export PYTHONUNBUFFERED=1
+
+touch juno-ui.log .juno/juno-traces.jsonl
+uv run juno ui --host 127.0.0.1 --port 7860 \
+  2>&1 | tee juno-ui.log
+```
+
+Wait for Gradio to print the startup lines. It may take a few seconds to create
+the temporary `*.gradio.live` public URL. If it reports only the local URL,
+the public share link could not be created; use `http://127.0.0.1:7860`
+instead.
+
+In another terminal, follow Juno's logs and persisted traces:
+
+```bash
+tail -n 100 -F juno-ui.log .juno/juno-traces.jsonl
+```
+
+The Web UI's right-side panel shows live request, API call, token, error,
+latency, trace, and log metrics. The same trace records are persisted to
+`.juno/juno-traces.jsonl`, and terminal output is saved to `juno-ui.log`.
 
 Use `uv run juno --help` to see all commands and options.
 
